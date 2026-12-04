@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipbot login</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Finishing login…</h1>
+<p id="msg">Sending you back to Clipbot on your PC.</p>
+<script>
+  // Platform sends the user here with ?code=...&state=...  Pass it to the bot running on this PC.
+  var q = location.search || "";
+  if (q.indexOf("code=") === -1 && q.indexOf("error") === -1) {
+    document.getElementById("msg").textContent = "No login code found. Start the login again from Clipbot.";
+  } else {
+    location.replace("http://localhost:8766/callback" + q);
+  }
+</script>
+</body></html>
